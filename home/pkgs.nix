@@ -28,7 +28,6 @@
     dmidecode
     telegram-desktop
     hwloc
-    rustdesk-flutter
     qbittorrent
     cifs-utils
 

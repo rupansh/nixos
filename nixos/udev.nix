@@ -1,5 +1,9 @@
 { ... }: {
   services.udev.extraRules = ''
+    # Stable Intel GPU path for Hyprland; cardN numbering can change at boot.
+    # AQ_DRM_DEVICES uses colons as separators, so the alias must be colon-free.
+    SUBSYSTEM=="drm", ENV{DEVTYPE}=="drm_minor", KERNEL=="card[0-9]*", KERNELS=="0000:00:02.0", SYMLINK+="dri/intel-igpu"
+
     # ATK HUB for VXE MAD R
     KERNEL=="hidraw*", ATTRS{idVendor}=="373b", MODE="0666"
 

@@ -1,6 +1,6 @@
 { pkgs, opencode, ... }:
-let
-  ocPkgs = opencode.packages.${pkgs.stdenv.hostPlatform.system};
+#let
+  #ocPkgs = opencode.packages.${pkgs.stdenv.hostPlatform.system};
 
   # Upstream pins an `outputHash` for the dependency tree FOD
   # (`nix/node_modules.nix`, a `bun install --frozen-lockfile`) that no longer
@@ -20,15 +20,15 @@ let
   # drop this and go back to a plain `ocPkgs.opencode`. To recompute, build
   # `opencode.packages.<system>.node_modules_updater` — it deliberately uses
   # `lib.fakeHash` so the build failure reports the correct value.
-  node_modules = ocPkgs.node_modules_updater.override {
-    hash = "sha256-c7NjSzk6mN2q96NGrg5WNDd0ZeunBJUahdnCnueLrDw=";
-  };
-in
+  #node_modules = ocPkgs.node_modules_updater.override {
+  #  hash = "sha256-c7NjSzk6mN2q96NGrg5WNDd0ZeunBJUahdnCnueLrDw=";
+  #};
+#in
 {
   programs.opencode = {
     enable = true;
     # latest from github:anomalyco/opencode instead of nixpkgs
-    package = ocPkgs.opencode.override { inherit node_modules; };
+    #package = ocPkgs.opencode.override { inherit node_modules; };
     enableMcpIntegration = true;
 
     settings.provider.strata = {

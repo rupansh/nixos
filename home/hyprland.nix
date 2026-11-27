@@ -182,6 +182,7 @@ in
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     HYPRCURSOR_SIZE = "24";
-    AQ_DRM_DEVICES = "/dev/dri/card1";
+    # Select Intel through the persistent PCI-matched alias in nixos/udev.nix.
+    AQ_DRM_DEVICES = "/dev/dri/intel-igpu";
   };
 }

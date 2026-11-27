@@ -26,6 +26,7 @@
     ./ssh.nix
     ./virtualisation.nix
     ./nfs.nix
+    ./photocraft.nix
   ];
 
   # Bootloader.

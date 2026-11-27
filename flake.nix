@@ -28,9 +28,6 @@
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
-      # upstream git.outfoxxed.me has an expired TLS certificate
-      inputs.quickshell.url = "github:quickshell-mirror/quickshell";
-      inputs.quickshell.inputs.nixpkgs.follows = "nixpkgs";
     };
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
@@ -38,6 +35,10 @@
     };
     opencode = {
       url = "github:anomalyco/opencode";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    artcraft = {
+      url = "github:ipeglin/artcraft-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Deliberately does NOT follow nixpkgs: the point is the prebuilt binary
@@ -55,6 +56,7 @@
       caelestia-shell,
       spicetify-nix,
       opencode,
+      artcraft,
       devenv,
       ...
     }:
@@ -88,6 +90,7 @@
               ];
             }
           )
+          artcraft.nixosModules.default
           ./nixos/configuration.nix
           home-manager.nixosModules.home-manager
           {

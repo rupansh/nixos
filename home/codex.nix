@@ -12,6 +12,12 @@ in
 {
   programs.codex = {
     enable = true;
+    # Codex 0.167.0 still expects bundled AWS-LC, zstd and SQLite. The new
+    # Cargo hook forces system copies without declaring their build inputs.
+    # Drop this once nixpkgs adapts the package to cargoUseSystemLibs.
+    package = pkgs.codex.overrideAttrs {
+      dontCargoUseSystemLibs = true;
+    };
     enableMcpIntegration = true;
 
     skills = import ./skills;
